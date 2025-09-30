@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://boee1ncc4fk65"]
+
+[ext_resource type="Script" uid="uid://c6yspq2d7k3li" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://ci0ag86ubsf2y" path="res://tilemap_packed.png" id="2_qi2p4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d21ai"]
+size = Vector2(22, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6r6c"]
+size = Vector2(19, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdubu"]
+size = Vector2(22, 28)
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_4gyqm")
+
+[node name="die" type="Area2D" parent="."]
+position = Vector2(-95, 193)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="die"]
+position = Vector2(-1, 2.5)
+shape = SubResource("RectangleShape2D_d21ai")
+debug_color = Color(0.4263359, 0.466231, 0.983231, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-96, 208.00002)
+scale = Vector2(2.6785707, 3.3749971)
+texture = ExtResource("2_qi2p4")
+region_enabled = true
+region_rect = Rect2(32, 56, 7, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-96, 207.75)
+shape = SubResource("RectangleShape2D_q6r6c")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(-95, 204)
+
+[node name="attak" type="Area2D" parent="."]
+position = Vector2(-90, 215)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attak"]
+position = Vector2(-6, -6)
+shape = SubResource("RectangleShape2D_kdubu")
+debug_color = Color(0.99999994, 0.01637035, 0.021757409, 0.41960785)
+
+[connection signal="body_entered" from="die" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="die" to="." method="_on_die_body_entered"]
+[connection signal="body_entered" from="attak" to="." method="_on_area_2d_body_entered"]
